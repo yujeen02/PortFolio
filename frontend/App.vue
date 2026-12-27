@@ -22,7 +22,10 @@
       >
         {{ name }}
       </option></select
-    ><button id="theme" :aria-label="ui.theme" @click="light = !light">
+    ><button id="command" @click="palette.open()" :aria-label="ui.palette">
+      <Icon name="command" />K
+    </button>
+    <button id="theme" :aria-label="ui.theme" @click="light = !light">
       <Icon :name="light ? 'moon' : 'sun'" />
     </button>
   </header>
@@ -57,18 +60,21 @@
     </section>
   </main>
   <footer>© 2026 Yujeen Choi</footer>
+  <Palette ref="palette" :commands="commands" />
   <div role="status" id="toast">{{ toast }}</div>
 </template>
 <script setup>
 import { ui, lang, languages } from "./i18n.js";
 import { computed, ref, onMounted, onUnmounted, watchEffect } from "vue";
 import Projects from "./Projects.vue";
+import Palette from "./Palette.vue";
 import { email, projects } from "./data.js";
 import { landscape } from "./art.js";
 import { motion } from "./play.js";
 const sky = ref(),
   gallery = ref(),
-  resume = ref();
+  resume = ref(),
+  palette = ref();
 const toast = ref(""),
   light = ref(localStorage.theme === "light");
 watchEffect(() => {
@@ -86,6 +92,13 @@ async function copy() {
   clearTimeout(timer);
   timer = setTimeout(() => (toast.value = ""), 3000);
 }
+const commands = computed(() => [
+  [ui.value.go, () => gallery.value.scroll()],
+  ...projects.map((p, i) => [p.name, () => gallery.value.show(i)]),
+  [ui.value.download, () => resume.value.click()],
+  [ui.value.copy, copy],
+  [ui.value.theme, () => (light.value = !light.value)],
+]);
 function spotlight(e) {
   const panel = e.target.closest(".panel");
   if (!panel) return;
@@ -97,6 +110,18 @@ const controller = new AbortController();
 onMounted(() => {
   landscape(sky.value);
   motion(controller.signal);
+  document.addEventListener(
+    "keydown",
+    (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        const active = document.querySelector("dialog[open]");
+        active?.close();
+        if (active?.id !== "palette") palette.value.open();
+      }
+    },
+    { signal: controller.signal },
+  );
 });
 onUnmounted(() => {
   controller.abort();
