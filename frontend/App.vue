@@ -60,13 +60,18 @@
     </section>
   </main>
   <footer>© 2026 Yujeen Choi</footer>
+  <button id="ask" @click="chat.open()">
+    <Icon name="sparkles" />{{ ui.ask }}
+  </button>
   <Palette ref="palette" :commands="commands" />
+  <Chat ref="chat" />
   <div role="status" id="toast">{{ toast }}</div>
 </template>
 <script setup>
 import { ui, lang, languages } from "./i18n.js";
 import { computed, ref, onMounted, onUnmounted, watchEffect } from "vue";
 import Projects from "./Projects.vue";
+import Chat from "./Chat.vue";
 import Palette from "./Palette.vue";
 import { email, projects } from "./data.js";
 import { landscape } from "./art.js";
@@ -74,6 +79,7 @@ import { motion } from "./play.js";
 const sky = ref(),
   gallery = ref(),
   resume = ref(),
+  chat = ref(),
   palette = ref();
 const toast = ref(""),
   light = ref(localStorage.theme === "light");
@@ -98,6 +104,7 @@ const commands = computed(() => [
   [ui.value.download, () => resume.value.click()],
   [ui.value.copy, copy],
   [ui.value.theme, () => (light.value = !light.value)],
+  [ui.value.ask, () => chat.value.open()],
 ]);
 function spotlight(e) {
   const panel = e.target.closest(".panel");
