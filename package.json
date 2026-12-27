@@ -1,0 +1,38 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "start": "java -jar backend/target/portfolio-1.0.0.jar",
+    "package": "npm run build && mvn -B -f backend/pom.xml clean package",
+    "backend": "mvn -f backend/pom.xml spring-boot:run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yujeen02/PortFolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/yujeen02/PortFolio/issues"
+  },
+  "homepage": "https://github.com/yujeen02/PortFolio#readme",
+  "dependencies": {
+    "@fontsource-variable/noto-sans-kr": "^6.0.0",
+    "lucide-static": "^1.96.0",
+    "simple-icons": "^16.42.0",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^7.3.8"
+  },
+  "type": "module"
+}
