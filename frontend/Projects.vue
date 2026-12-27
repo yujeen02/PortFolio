@@ -4,6 +4,7 @@ import { computed, ref, nextTick, onMounted, onUnmounted } from "vue";
 import { github } from "./data.js";
 import { stack, covers } from "./assets.js";
 import MiniDemo from "./MiniDemo.vue";
+import Activity from "./Activity.vue";
 const filter = ref(),
   section = ref(),
   drawer = ref();
@@ -84,6 +85,7 @@ defineExpose({ scroll, show });
       </button>
     </div>
   </section>
+  <Activity />
   <section id="projects" ref="section" tabindex="-1">
     <div class="heading" @keydown.esc="closeMenu">
       <h2>
