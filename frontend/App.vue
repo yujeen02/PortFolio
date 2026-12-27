@@ -1,4 +1,5 @@
 <template>
+  <a class="skip" href="#projects">{{ ui.skip }}</a>
   <header>
     <a class="brand" href="#about"
       ><svg viewBox="0 0 24 20" width="32" fill="currentColor">
@@ -7,7 +8,10 @@
       >Yujeen<span>.dev</span></a
     >
     <nav>
-      <a href="#about">{{ ui.about }}</a><a href="#contact">{{ ui.contact }}</a>
+      <a href="#about">{{ ui.about }}</a><a href="#projects">{{
+        ui.projects
+      }}</a
+      ><a href="#contact">{{ ui.contact }}</a>
     </nav>
     <select id="language" v-model="lang" :aria-label="ui.language">
       <option
@@ -44,6 +48,7 @@
         </div>
       </div>
     </section>
+    <Projects ref="gallery" />
     <section id="contact" class="panel">
       <h2><Icon name="send" />{{ lang === "ja" ? ui.contact : "Contact" }}</h2>
       <button class="copy" @click="copy">
@@ -57,10 +62,12 @@
 <script setup>
 import { ui, lang, languages } from "./i18n.js";
 import { computed, ref, onMounted, onUnmounted, watchEffect } from "vue";
+import Projects from "./Projects.vue";
 import { email, projects } from "./data.js";
 import { landscape } from "./art.js";
 import { motion } from "./play.js";
 const sky = ref(),
+  gallery = ref(),
   resume = ref();
 const toast = ref(""),
   light = ref(localStorage.theme === "light");
