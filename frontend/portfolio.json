@@ -1,0 +1,48 @@
+{
+  "email": "yujin5479@gmail.com",
+  "github": "https://github.com/yujeen02",
+  "jobs": [
+    [
+      "2026.07 – 현재",
+      "Full Stack Engineer",
+      "Next.js와 React로 웹과 관리 화면을 개발하고, NestJS와 FastAPI로 REST API를 설계합니다. PostgreSQL과 Prisma로 데이터를 관리하고 RAG 기반 고객 지원 챗봇을 개발합니다."
+    ],
+    [
+      "2025.08 – 2026.06",
+      "AI Backend Engineer",
+      "Python과 FastAPI로 AI 추론 API를 개발했습니다. 도면 분석용 YOLO 모델의 학습과 최적화, 배포, 모니터링, 재학습을 담당했고 LLM과 RAG를 활용한 인테리어 추천 시스템을 개발했습니다."
+    ]
+  ],
+  "projects": [
+    {
+      "name": "Room Detection",
+      "repo": "room_detection",
+      "tags": ["Python", "FastAPI"],
+      "desc": "건축 도면에서 방을 찾는 AI 분석 파이프라인",
+      "flow": ["도면 입력", "FastAPI 작업 요청", "분석 결과 콜백"],
+      "detail": "분석 요청을 받는 jobs 라우터와 결과를 받는 callbacks 라우터를 별도로 구성했습니다.",
+      "check": "분석 결과가 도착하지 않으면 먼저 GET / 응답으로 서버 상태를 확인하고, 작업 접수 기록과 콜백 수신 기록을 순서대로 대조합니다.",
+      "keywords": "도면 방 분석"
+    },
+    {
+      "name": "FoodHub",
+      "repo": "foodHub_project",
+      "tags": ["Next.js", "Spring Boot", "MySQL"],
+      "desc": "맛집 검색과 매장 관리를 한 곳에 담은 웹 서비스",
+      "flow": ["Next.js", "Spring Boot", "MySQL"],
+      "detail": "방문자는 맛집을 검색하고 상세 정보를 읽습니다. 관리자 화면에서는 식당을 등록하거나 정보를 수정하고 삭제할 수 있습니다.",
+      "check": "목록이 비어 있으면 Spring API 주소와 DB 연결을 확인한 뒤 foodlist 테이블에 초기 데이터가 있는지 확인합니다. 공개 배포 전에는 관리자 인증과 권한 검사가 필요합니다.",
+      "keywords": "맛집 음식"
+    },
+    {
+      "name": "Weather Map",
+      "repo": "weatherAPI_FrontEnd",
+      "tags": ["React", "NestJS", "TypeScript", "MySQL"],
+      "desc": "지도에서 선택한 위치의 실시간 날씨 조회",
+      "flow": ["React · Kakao Maps", "NestJS", "OpenWeatherMap · MySQL"],
+      "detail": "지역 검색과 지도 클릭으로 선택한 좌표를 날씨 API로 전달합니다. 서버는 기온, 습도, 풍속을 위치와 연결해 저장합니다.",
+      "check": "다른 지역의 날씨가 보이면 지도에서 선택한 위도와 경도를 GET /weather의 lat, lon 값과 비교한 뒤 응답에 포함된 위치를 확인합니다.",
+      "keywords": "날씨 지도"
+    }
+  ]
+}

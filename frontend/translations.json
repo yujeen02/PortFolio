@@ -1,0 +1,93 @@
+{
+  "ko": {
+    "career": "경력 경험 백엔드 서버 프론트 풀스택 이력 소개 개발자 지원자 요약 기술 스택 AI RAG",
+    "contact": "메일 연락처 이메일 연락 github 깃허브",
+    "issues": "트러블슈팅 문제 장애 어려 해결",
+    "notice": "공개된 장애 이력은 없습니다. 다음은 점검 방법입니다.",
+    "missing": "관련 자료를 찾지 못했습니다. 경력, 프로젝트 이름 또는 연락처를 입력해 주세요."
+  },
+  "en": {
+    "career": "career work experience backend frontend fullstack full-stack stack skills developer engineer summary background rag",
+    "contact": "contact email e-mail github reach",
+    "issues": "problem challenge issue debug troubleshoot incident",
+    "notice": "No incident reports are public. These are suggested checks.",
+    "missing": "No matches found. Ask about experience, a project by name or contact details.",
+    "jobs": [
+      [
+        "Jul 2026 – Present",
+        "Full Stack Engineer",
+        "I build web apps and admin dashboards with Next.js and React, design REST APIs with NestJS and FastAPI, and manage data with PostgreSQL and Prisma. I also develop customer support chatbots using RAG."
+      ],
+      [
+        "Aug 2025 – Jun 2026",
+        "AI Backend Engineer",
+        "I built inference APIs with Python and FastAPI, trained and deployed YOLO models for floor plan analysis, and handled optimization, monitoring and retraining. I also built an interior design recommendation system using LLMs and RAG."
+      ]
+    ],
+    "projects": {
+      "room_detection": {
+        "desc": "AI pipeline for detecting rooms in floor plans",
+        "flow": ["Floor plan", "FastAPI job request", "Results callback"],
+        "detail": "Separate routers accept analysis jobs and receive callbacks with the results.",
+        "keywords": "floor plan room detection analysis",
+        "check": "If results are missing, check server health with GET / and compare job submission logs with incoming callback logs."
+      },
+      "foodHub_project": {
+        "desc": "Restaurant search and management in one web app",
+        "detail": "Visitors can search for restaurants and view details. Administrators can add, edit and remove listings.",
+        "keywords": "restaurant food dining",
+        "check": "If the list is empty, check the Spring API URL and database connection, then look for seed data in the foodlist table. Admin authentication and authorization are needed before public release."
+      },
+      "weatherAPI_FrontEnd": {
+        "desc": "Live weather for any point on a map",
+        "detail": "A place search or map click sends coordinates to the weather API. The server stores temperature, humidity and wind speed for that location.",
+        "keywords": "weather forecast map",
+        "check": "If the weather is for the wrong location, compare the selected coordinates with lat and lon in GET /weather, then check the location in the response."
+      }
+    }
+  },
+  "ja": {
+    "career": "経歴 経験 技術 スキル エンジニア フルスタック バックエンド フロントエンド 自己紹介 サーバー AI RAG",
+    "contact": "メール 連絡 問い合わせ github",
+    "issues": "問題 障害 課題 解決 トラブル 苦労",
+    "notice": "実際の障害履歴は公開されていません。以下は確認手順の例です。",
+    "missing": "該当する情報がありません。経歴、プロジェクト名、連絡先について質問してください。",
+    "jobs": [
+      [
+        "2026年7月 – 現在",
+        "フルスタックエンジニア",
+        "Next.jsとReactでWebアプリと管理画面を開発し、NestJSとFastAPIでREST APIを設計しています。PostgreSQLとPrismaでデータを管理し、RAGを活用した顧客サポート用チャットボットも開発しています。"
+      ],
+      [
+        "2025年8月 – 2026年6月",
+        "AIバックエンドエンジニア",
+        "PythonとFastAPIでAI推論APIを開発しました。間取り図を解析するYOLOモデルの学習、最適化、デプロイ、監視、再学習を担当し、LLMとRAGを活用したインテリア推薦システムも開発しました。"
+      ]
+    ],
+    "projects": {
+      "room_detection": {
+        "desc": "間取り図から部屋を検出するAI解析パイプライン",
+        "flow": [
+          "図面の入力",
+          "FastAPIへのジョブ送信",
+          "解析結果のコールバック"
+        ],
+        "detail": "解析依頼を受け付けるjobsルーターと、結果を受け取るcallbacksルーターを分けました。",
+        "keywords": "間取り 部屋 図面 解析 検出",
+        "check": "結果が届かない場合は、GET / でサーバーの状態を確認し、ジョブの受付ログとコールバックの受信ログを照合します。"
+      },
+      "foodHub_project": {
+        "desc": "飲食店の検索と店舗管理ができるWebサービス",
+        "detail": "利用者は飲食店を検索して詳細を確認できます。管理画面では店舗情報の登録、編集、削除ができます。",
+        "keywords": "飲食店 店舗 レストラン グルメ",
+        "check": "一覧が空の場合はSpring APIのURLとDB接続を確認し、foodlistテーブルの初期データを確認します。一般公開には管理者の認証と権限確認が必要です。"
+      },
+      "weatherAPI_FrontEnd": {
+        "desc": "地図上で選んだ場所の天気をリアルタイムで表示",
+        "detail": "地名検索や地図のクリックで選んだ座標を天気APIに送ります。サーバーは気温、湿度、風速を位置情報とともに保存します。",
+        "keywords": "天気 地図 気象 予報",
+        "check": "別の地域の天気が表示された場合は、選択した緯度と経度をGET /weatherのlat、lonと照合し、レスポンスの位置情報を確認します。"
+      }
+    }
+  }
+}
